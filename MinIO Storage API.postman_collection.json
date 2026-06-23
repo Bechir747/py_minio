@@ -1,0 +1,1098 @@
+{
+  "info": {
+    "_postman_id": "62170927-4066-47e2-b7d0-84d2a1999877",
+    "name": "MinIO Storage API",
+    "description": "Complete API collection for MinIO storage operations with Document/File management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40947420"
+  },
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Documents (CRUD + MinIO)",
+      "description": "Document management with automatic file synchronization to MinIO",
+      "item": [
+        {
+          "name": "List All Documents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/documents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Document with Files",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/documents/{{document_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                "{{document_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Project Alpha\",\n  \"description\": \"Test document for MinIO files\",\n  \"path\": \"/projects/alpha\",\n  \"document_type\": \"project\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/documents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Document",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Project Alpha Updated\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/documents/{{document_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                "{{document_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Document (Cascade)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/documents/{{document_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                "{{document_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Document Files",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/documents/{{document_id}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "documents",
+                "{{document_id}}",
+                "files"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Files (CRUD + MinIO Sync)",
+      "description": "File management with automatic synchronization between db.json and MinIO",
+      "item": [
+        {
+          "name": "List All Files",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Files by Document",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/files?document_id={{document_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files"
+              ],
+              "query": [
+                {
+                  "key": "document_id",
+                  "value": "{{document_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get File with Presigned URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/files/{{file_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "{{file_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload File (Create Record + MinIO)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/C:/Users/bechir.benothman/Desktop/test.pdf"
+                },
+                {
+                  "key": "name",
+                  "value": "My Test File",
+                  "type": "text"
+                },
+                {
+                  "key": "documentId",
+                  "value": "{{document_id}}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "bucket",
+                  "value": "uploads",
+                  "type": "text"
+                },
+                {
+                  "key": "contentType",
+                  "value": "application/pdf",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update File Metadata",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated File Name\",\n  \"annotated\": true,\n  \"annotatedBy\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/files/{{file_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "{{file_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete File (MinIO + DB)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/files/{{file_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "{{file_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload/Replace File Content",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/C:/Users/bechir.benothman/Desktop/test.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/files/{{file_id}}/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "{{file_id}}",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Download URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/files/{{file_id}}/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "files",
+                "{{file_id}}",
+                "download"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bucket Management",
+      "item": [
+        {
+          "name": "List All Buckets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/buckets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buckets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Bucket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bucket\": \"{{test_bucket}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/buckets",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buckets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rename Bucket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"old_name\": \"old-bucket-name\",\n  \"new_name\": \"new-bucket-name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/buckets/rename",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buckets",
+                "rename"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Clear Bucket",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/buckets/{{test_bucket}}/clear",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buckets",
+                "{{test_bucket}}",
+                "clear"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Bucket (No Force)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/buckets/{{test_bucket}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buckets",
+                "{{test_bucket}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Bucket (Force)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/buckets/{{test_bucket}}?force=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "buckets",
+                "{{test_bucket}}"
+              ],
+              "query": [
+                {
+                  "key": "force",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Object Upload",
+      "item": [
+        {
+          "name": "Upload File (Multipart)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/C:/Users/bechir.benothman/Desktop/test.pdf"
+                },
+                {
+                  "key": "object_name",
+                  "value": "custom-name.txt",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "content_type",
+                  "value": "text/plain",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Bytes (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object_name\": \"{{test_object}}\",\n  \"content\": \"Hello, MinIO! This is a test file.\",\n  \"content_type\": \"text/plain\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/upload-bytes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "upload-bytes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Directly",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "/C:/Users/bechir.benothman/Desktop/test.pdf"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/upload-direct",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "upload-direct"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Overwrite Object",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"This content has been overwritten!\",\n  \"content_type\": \"text/plain\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}/overwrite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}",
+                "overwrite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Append to Object",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"\\nThis line was appended!\",\n  \"content_type\": \"text/plain\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}/append",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}",
+                "append"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Object Download & Info",
+      "item": [
+        {
+          "name": "Download Object",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}",
+                "download"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "View Object (Inline)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}/view?mimetype=text/plain",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}",
+                "view"
+              ],
+              "query": [
+                {
+                  "key": "mimetype",
+                  "value": "text/plain"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Objects (All)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/list",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Objects (With Prefix)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/list?prefix=folder",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "prefix",
+                  "value": "folder"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Object Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}/info",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}",
+                "info"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Object Copy & Move",
+      "item": [
+        {
+          "name": "Copy Object",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_bucket\": \"{{test_bucket}}\",\n  \"source_object\": \"{{test_object}}\",\n  \"dest_bucket\": \"{{test_bucket}}\",\n  \"dest_object\": \"folder/copied-file.txt\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/copy",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "copy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Move Object",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_bucket\": \"{{test_bucket}}\",\n  \"source_object\": \"old-location.txt\",\n  \"dest_bucket\": \"{{test_bucket}}\",\n  \"dest_object\": \"new-location.txt\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/move",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "move"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rename Object",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"old_name\": \"folder/{{test_object}}\",\n  \"new_name\": \"folder/dataset-file.yml\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/rename",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "rename"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Object Deletion",
+      "item": [
+        {
+          "name": "Delete Single Object",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Multiple Objects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object_names\": [\n    \"e143beefea8c4eba81b2ccde71d6a6f6.jpg\",\n    \"557d61e6b0e144e3abe904f1ca3b0070.jpg\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/delete-multiple",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "delete-multiple"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Clear Prefix",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/clear-prefix?prefix=folder/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "clear-prefix"
+              ],
+              "query": [
+                {
+                  "key": "prefix",
+                  "value": "folder/"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Clear Root Prefix (Dangerous)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/clear-prefix?prefix=/&confirm=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "clear-prefix"
+              ],
+              "query": [
+                {
+                  "key": "prefix",
+                  "value": "/"
+                },
+                {
+                  "key": "confirm",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Presigned URLs",
+      "item": [
+        {
+          "name": "Generate Presigned URL (Default 1 hour)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}/presigned-url",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}",
+                "presigned-url"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Presigned URL (Custom Expiry)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/{{test_object}}/presigned-url?expires=7200",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "{{test_object}}",
+                "presigned-url"
+              ],
+              "query": [
+                {
+                  "key": "expires",
+                  "value": "7200",
+                  "description": "2 hours in seconds"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Batch Presigned URLs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object_names\": [\n    \"e143beefea8c4eba81b2ccde71d6a6f6.jpg\",\n    \"copied-file.txt\",\n    \"test-file.txt\"\n  ],\n  \"expires\": 3600\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/objects/{{test_bucket}}/batch-presigned-urls",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "objects",
+                "{{test_bucket}}",
+                "batch-presigned-urls"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5066",
+      "type": "string"
+    },
+    {
+      "key": "test_bucket",
+      "value": "uploads",
+      "type": "string"
+    },
+    {
+      "key": "test_object",
+      "value": "test-file.txt",
+      "type": "string"
+    },
+    {
+      "key": "document_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "file_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
